@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bienvenidos a mi página</h1>
+    </header>
+
+    <main>
+        <p id="mensaje">Este es un texto inicial</p>
+        <button onclick="cambiarTexto()">Cambiar mensaje</button>
+    </main>
+
+    <footer>
+        <p>© 2025 Mi Página</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Círculo de Cosmetólogos y Esteticistas de Rosario</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: white;
+        color: black;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+    header {
+        background-color: #87BCE5; /* celeste logo */
+        padding: 10px;
+    }
+    header img {
+        max-height: 80px;
+    }
+    h1 {
+        margin: 10px 0;
+        font-size: 1.5em;
+    }
+    .banner {
+        background-color: #cccccc; /* gris */
+        color: black;
+        font-size: 1.2em;
+        padding: 10px;
+        font-weight: bold;
+    }
+    input {
+        padding: 8px;
+        font-size: 1em;
+        margin-top: 10px;
+    }
+    button {
+        padding: 8px 15px;
+        font-size: 1em;
+        background-color: #87BCE5;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #6ca9d4;
+    }
+    .activo { color: green; font-weight: bold; }
+    .inactivo { color: red; font-weight: bold; }
+    .datos-bancarios img {
+        max-width: 90%;
+        height: auto;
+        margin-top: 20px;
+    }
+    footer {
+        background-color: #f5f5f5;
+        padding: 15px;
+        margin-top: 20px;
+        font-size: 0.9em;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Logo CCER">
+    <h1>Círculo de Cosmetólogos y Esteticistas de Rosario</h1>
+</header>
+
+<div class="banner">Novedades</div>
+
+<p>Ingrese su DNI para consultar su estado:</p>
+<input type="text" id="dniInput" placeholder="DNI">
+<button onclick="buscar()">Buscar</button>
+
+<div id="resultado"></div>
+
+<div class="datos-bancarios">
+    <img src="banco.png" alt="Datos Bancarios">
+</div>
+
+<p><a href="https://shorturl.at/WVhGN" target="_blank">Ver Revista Digital</a></p>
+
+<footer>
+    &copy; 2025 Círculo de Cosmetólogos y Esteticistas de Rosario
+</footer>
+
+<script>
+async function buscar() {
+    let dni = document.getElementById("dniInput").value.trim();
+    let response = await fetch('socios.csv');
+    let data = await response.text();
+    let filas = data.split("\n").map(f => f.split(","));
+    let socio = filas.find(f => f[0] === dni);
+    let div = document.getElementById("resultado");
+    if (socio) {
+        div.innerHTML = `
+            <p>Nombre: ${socio[1]}</p>
+            <p class="${socio[2].toLowerCase()}">Estado: ${socio[2]}</p>
+            <p>Meses adeudados: ${socio[3]}</p>
+            <p>Monto: ${socio[4]}</p>
+        `;
+    } else {
+        div.innerHTML = "<p style='color:red'>DNI no encontrado</p>";
+    }
+}
+</script>
+
+</body>
+</html>
+
+dni,nombre,estado,meses_adeudados,monto
+11984388,Cipollone Susana,Activo,0,$0
+10430482,Coalova Roberto,Activo,0,$0
+6210612,Zulo Cármen,Activo,0,$0
+10779661,Belay Ana,Activo,0,$0
+5007956,Cuello Liliana,Activo,0,$0
+5921540,Imaz Hilda,Activo,0,$0
+23661042,Lares Marta Amanda,Activo,0,$0
+13588663,Acosta Ana Maria,Activo,0,$0
+30802166,Samardich Carolina,Activo,0,$0
+4850200,Novo Nora Beatriz,Activo,0,$0
+23939702,Dell Elce Norma Beatriz,Activo,0,$0
+8532913,Amado Amed Santiago,Activo,0,$0
+13502123,Encina Ramona Irma,Activo,0,$0
+21689483,Scalerandi Carina Andrea,Activo,0,$0
+32103584,Vera Juana Beatriz,Activo,0,$0
+28585598,Lopez Molina Stella Maris,Activo,0,$0
+14510276,Fisicaro Graciela Liliana,Activo,0,$0
+17604564,Ceschini Viviana María,Activo,0,$0
+20174242,Restaino Attara Gabriela,Activo,0,$0
+13752158,Lusi Elvira Gloria,Activo,0,$0
+13169538,Aveni Monica,Activo,0,$0
+29284899,Calderon Gisela,Activo,0,$0
+13307238,Pereyra Fani Maria,Activo,1,$5.000
+13972815,"Piazza, Silvia",Activo,1,$5.000
+31028378,Andrada Nadia,Activo,1,$5.000
+25298073,Cal Vanesa,Activo,1,$5.000
+17637581,Martinez Claudia,Activo,1,$5.000
+25017408,Sosa M Jimena,Activo,1,$5.000
+24400798,Feruglio Lorena,Activo,1,$5.000
+24350995,Saez Veronica,Activo,1,$5.000
+21689664,Scardino Adriana,Activo,1,$5.000
+28035128,Gomez Silvia,Activo,1,$5.000
+29983092,Bonato Corina,Activo,1,$5.000
+18572130,Zerda Elena Mabel,Activo,1,$5.000
+22087787,Pons Maria Rosa,Activo,1,$5.000
+26550825,Settecase Cintia Evangelina,Activo,1,$5.000
+30723279,Finocchio Tamara Raquel,Activo,1,$5.000
+21689316,Moyano Claudia,Activo,1,$5.000
+16486417,Milone Marcela Claudia,Activo,2,$10.000
+22787355,Moyano Silvia 1200,Activo,2,$10.000
+27513087,"Gomez, Zulma",Activo,2,$10.000
+44009535,Camiscia Alba,Activo,2,$10.000
+35654257,"Di Pietro,Marina",Activo,2,$10.000
+29216393,Signes Vanesa,Activo,2,$10.000
+25324533,Bongiovi M Lorena,Activo,2,$10.000
+20402768,"Almoguera, Carina",Activo,2,$10.000
+13885533,"Palma, Delicia Mercedes",Activo,2,$10.000
+20720722,"Jazmin, Miriam Patricia",Activo,2,$10.000
+33016363,"Woodward, Agata",Activo,2,$10.000
+17232077,"Tognetta, Fabian",Activo,2,$10.000
+13795114,"Benitez, Mónica Graciela",Activo,2,$10.000
+29509767,"Bessone, María Celina",Activo,2,$10.000
+28795620,"Desch, Luciana",Activo,2,$10.000
+13542864,"Peñalosa, María Ester",Activo,2,$10.000
+26373514,"Pardel, Betiana Julieta",Activo,2,$10.000
+35172267,"Carmelino, Romina",Activo,2,$10.000
+35525062,"Farías Gonzalez, Flavia Gisel",Activo,2,$10.000
+33472710,"Lorenzín, María Emilia",Activo,2,$10.000
+28762226,"Perrone, María Lorena",Activo,2,$10.000
+22039892,"Jousson, Ana",Activo,2,$10.000
+95283093,"Gonzalez, Flor Marcela",Activo,2,$10.000
+24741293,"Ponce de León, Mariángeles",Activo,2,$10.000
+2339355,"Fernicola, María Concepción",Activo,2,$10.000
+16173477,"Aranda, Norma Beatriz",Activo,2,$10.000
+26677225,"Camino, Georgina",Activo,2,$10.000
+25415883,"Bruno, Gabriela",Activo,2,$10.000
+16814475,"Ibarra, Mónica",Activo,2,$10.000
+27840568,"Ockstadt, Stella Maris",Activo,2,$10.000
+34175133,"Rossoli, Aldana",Activo,2,$10.000
+20172303,"Salinas, Monica (Ramona Felipa)",Activo,2,$10.000
+4920421,"Restovich, Isabel",Activo,2,$10.000
+27707656,"Crespolini, Liliana",Inactivo,Consultar celular CCER,
+34476784,"Nuss, Melisa Soledad",Inactivo,Consultar celular CCER,
+43164757,"Bonelli, Jesabell Narela",Inactivo,Consultar celular CCER,
+35701983,"Achaval, Vanesa",Inactivo,Consultar celular CCER,
+21619886,"Jordan, Silvia",Inactivo,Consultar celular CCER,
+23377816,"Delgado, Carmen Fabiana",Inactivo,Consultar celular CCER,
+26938017,"Silva, Patricia",Inactivo,Consultar celular CCER,
+17745507,"Marizza, Jaquelina",Inactivo,Consultar celular CCER,
+26877250,"Messana, Silvina Fernanda",Inactivo,Consultar celular CCER,
+24373526,"González, Vanina",Inactivo,Consultar celular CCER,
+22807694,"Peralta, Silvia",Inactivo,Consultar celular CCER,
+34023946,"Kusmicic, Erica",Inactivo,Consultar celular CCER,
+31818962,"Snaider, Noelia María",Inactivo,Consultar celular CCER,
+30140695,"Bustos, Paula",Inactivo,Consultar celular CCER,
+12397639,"Ferranti, Adriana",Inactivo,Consultar celular CCER,
+25705603,"Mayorga, Mariela",Inactivo,Consultar celular CCER,
+17234831,"Borre, Cristina",Inactivo,Consultar celular CCER,
+27678593,"Delgado, Marta",Inactivo,Consultar celular CCER,
+17510082,"Puglia, Luján",Inactivo,Consultar celular CCER,
+14509890,"Danuncio, Alejandra",Inactivo,Consultar celular CCER,
+42325425,"Malcorra, Aylen Georgina",Inactivo,Consultar celular CCER,
+25919871,"Catini, Julieta",Inactivo,Consultar celular CCER,
+27374857,"Rondan, Laura",Inactivo,Consultar celular CCER,
+25524548,"Mata, Marilina",Inactivo,Consultar celular CCER,
+20023204,"Lopez, Sandra Silvia",Inactivo,Consultar celular CCER,
+23695983,"Barzaghi, Gabriela",Inactivo,Consultar celular CCER,
+33602009,"Dominguez, Romina",Inactivo,Consultar celular CCER,
+18573238,"Castiglioni, Nilda Alejandra",Inactivo,Consultar celular CCER,
+39505420,"Caro, Yamila",Inactivo,Consultar celular CCER,
+28567871,"Gavatorta, Viviana Guadalupe",Inactivo,Consultar celular CCER,
+38980244,"Leon, Macarena",Inactivo,Consultar celular CCER,
+26390759,"Velo, Gabriela",Inactivo,Consultar celular CCER,
+17985609,"Lautizzi, Iris",Inactivo,Consultar celular CCER,
+21817292,"Tosco, Analia",Inactivo,Consultar celular CCER,
+34731652,"Radolovich, Magali Gimena Guadalupe",Inactivo,Consultar celular CCER,
+16628128,"Cattaneo, Silvana",Inactivo,Consultar celular CCER,
+28204161,"Osorio, Julieta",Inactivo,Consultar celular CCER,
+31111378,"Wenk, Lucas",Inactivo,Consultar celular CCER,
+28286846,"Petroni, Romina Lujan",Inactivo,Consultar celular CCER,
+25324566,"Garcia, María Alejandra",Inactivo,Consultar celular CCER,
+26700313,"Sabao, Silvia Adriana",Inactivo,Consultar celular CCER,
+14631074,"Santonocita, Nora Marisa",Inactivo,Consultar celular CCER,
+32212564,"Gomez, Natalia Soledad",Inactivo,Consultar celular CCER,
+11753733,"Silvera, Ana Lia",Inactivo,Consultar celular CCER,
+9444404,"Millám, María",Inactivo,Consultar celular CCER,
+25982851,"Faucetta, Betiana",Inactivo,Consultar celular CCER,
+36488104,"Zalazar, Andrea",Inactivo,Consultar celular CCER,
+32694065,"Bustos, Gabriela",Inactivo,Consultar celular CCER,
+27986101,"Franco, Mabel",Inactivo,Consultar celular CCER,
+31432556,"Fortunato, Evelina",Inactivo,Consultar celular CCER,
+33874011,"Ortíz, Gabriela",Inactivo,Consultar celular CCER,
+92955424,"Molinas, Dolores",Inactivo,Consultar celular CCER,
+13437778,"Battelini, Silvia",Inactivo,Consultar celular CCER,
+22873092,"Andrade, Silvia",Inactivo,Consultar celular CCER,
+37902030,"Balbuena, Melina",Inactivo,Consultar celular CCER,
+31103586,"Simbaro, Elina",Inactivo,Consultar celular CCER,
+21523747,"Del Valle, Andrea Verónica",Inactivo,Consultar celular CCER,
+16647828,"Petterini, Liliana",Inactivo,Consultar celular CCER,
+22129935,"Escobar, Georgina",Inactivo,Consultar celular CCER,
+35482276,"Segovia, Raquel",Inactivo,Consultar celular CCER,
+43951632,"Cayo Escobar, Sebastian David",Inactivo,Consultar celular CCER,
+23738228,"Dupont, Maria Laura",Inactivo,Consultar celular CCER,
+26576017,"Viana, Ivana",Inactivo,Consultar celular CCER,
+20659133,"Lopez, Maria Isabel",Inactivo,Consultar celular CCER,
+22438228,"Guerra, Marcela",Inactivo,Consultar celular CCER,
+32903153,"Romero Gauna, Gisela",Inactivo,Consultar celular CCER,
+23156587,"Pollifroni, Lilia Beatriz",Inactivo,Consultar celular CCER,
+10873357,"Quindt, Nélida Ester",Inactivo,Consultar celular CCER,
+20601210,"Obregón, Graciela",Inactivo,Consultar celular CCER,
+23281914,"Luculano, Elizabeth",Inactivo,Consultar celular CCER,
+32898562,"Frontera, Melisa",Inactivo,Consultar celular CCER,
+13477433,"Peña, Alicia",Inactivo,Consultar celular CCER,
+30255376,"Villacorta, María Alejandra",Inactivo,Consultar celular CCER,
+36003703,"Rivas, Yamila",Inactivo,Consultar celular CCER,
+21765620,"Irusta, Marisa",Inactivo,Consultar celular CCER,
+23184597,"Barrios, Viviana",Inactivo,Consultar celular CCER,
+30103008,"Vela, Gisela Carina",Inactivo,Consultar celular CCER,
+25523948,"Alba, Carolina",Inactivo,Consultar celular CCER,
+14440421,"Gudiño, Adriana",Inactivo,Consultar celular CCER,
+28855682,"Segovia, Carina",Inactivo,Consultar celular CCER,
+22564611,"Vega, Karina",Inactivo,Consultar celular CCER,
+35070963,"Sánchez, Camila",Inactivo,Consultar celular CCER,
+24567237,"Sarmiento, Ma. De los Ángeles",Inactivo,Consultar celular CCER,
+39119562,"Maurenzi, Lucía",Inactivo,Consultar celular CCER,
+39695270,"Vega, Paula Antonela",Inactivo,Consultar celular CCER,
+34408488,"Melita, Natalia Florencia",Inactivo,Consultar celular CCER,
+24050796,"García, Mónica",Inactivo,Consultar celular CCER,
+26789347,"Zulian, Laylen",Inactivo,Consultar celular CCER,
+43714553,"Osujovsky, Naiara",Inactivo,Consultar celular CCER,
+93986429,"Cárdenas Torres, Yohan Camelia",Inactivo,Consultar celular CCER,
+24943132,"Basilio, Rocío Soledad",Inactivo,Consultar celular CCER,
+30419621,"Martinez, Paola",Inactivo,Consultar celular CCER,
+26093713,"Vega, María Laura",Inactivo,Consultar celular CCER,
+30760801,"López, María Cecilia",Inactivo,Consultar celular CCER,
+30733197,"Reinero, Nadia Yesica",Inactivo,Consultar celular CCER,
+31092451,"Schmidt, Verónica",Inactivo,Consultar celular CCER,
+31263557,"Cueto, Natalia Romina",Inactivo,Consultar celular CCER,
+27211872,"Scialfa, Luciana",Inactivo,Consultar celular CCER,
+95988699,"Soto, Sandra",Inactivo,Consultar celular CCER,
+18699340,"Barroso, Laura",Inactivo,Consultar celular CCER,
+28182723,"Moreno, Carolina del Valle",Inactivo,Consultar celular CCER,
+33145466,"Sena, Romina Itatí",Inactivo,Consultar celular CCER,
+26130103,"Oliveri, Valeria",Inactivo,Consultar celular CCER,
+36369792,"Aguirre, Dora Isabel",Inactivo,Consultar celular CCER,
+25699917,"Coceres, Laura Noemi",Inactivo,Consultar celular CCER,
+23964408,"Lijo, Maria Noel",Inactivo,Consultar celular CCER,
+41511302,"Rioja, Karen Navarro",Inactivo,Consultar celular CCER,
+23993605,"Pereyra, Maria Eugenia",Inactivo,Consultar celular CCER,
+32968849,"Avalo, Silvana Andrea",Inactivo,Consultar celular CCER,
+33686592,"Conti, Virginia",Inactivo,Consultar celular CCER,
+24062638,"Brandi, Lucia Viviana",Inactivo,Consultar celular CCER,
+23344299,"D' Agostino, Yanina",Inactivo,Consultar celular CCER,
+31151723,"Farias, Rocío",Inactivo,Consultar celular CCER,
+18142007,"Cerabona, Fabiana Edith",Inactivo,Consultar celular CCER,
+32885338,"Gon, Gissela Soledad",Inactivo,Consultar celular CCER,
+439516322,SEBASTIAN DAVID CAYO ESCOBAR,Inactivo,Consultar celular CCER,
+35653814,"Mathurin, Ariana",Inactivo,Consultar celular CCER,
+32651625,"Lijo, Romina Gisel",Inactivo,Consultar celular CCER,
+18027307,"Arredondo, María Rosa",Inactivo,Consultar celular CCER,
+45297134,"Arredondo Hernandez, Camila",Inactivo,Consultar celular CCER,
+16435387,"Ayala, María Luisa",Inactivo,Consultar celular CCER,
